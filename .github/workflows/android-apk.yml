@@ -70,7 +70,7 @@ jobs:
 
           attempt=1
           max_attempts=4
-          until ./buildsystem/compile.sh --init; do
+          until ./buildsystem/compile.sh --init -b; do
             if [ "$attempt" -ge "$max_attempts" ]; then
               echo "VLC initialization failed after $max_attempts attempts."
               exit 1
