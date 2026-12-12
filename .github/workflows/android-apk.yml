@@ -52,10 +52,9 @@ jobs:
             "ndk;21.4.7075529"
 
       - name: Initialize VLC build environment
-        env:
-          ANDROID_SDK: ${{ env.ANDROID_HOME }}
-          ANDROID_NDK: ${{ env.ANDROID_HOME }}/ndk/21.4.7075529
         run: |
+          export ANDROID_SDK="$ANDROID_HOME"
+          export ANDROID_NDK="$ANDROID_HOME/ndk/21.4.7075529"
           chmod +x buildsystem/compile.sh
           ./buildsystem/compile.sh --init
 
